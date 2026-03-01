@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+        div{
+            padding: 20px;
+            border:1px solid green;
+            width: 200px;
+            height: 200px;
+            background-color: rgba(0, 0, 255, 0.4);
+            margin: 10px auto;
+            display: block;
+            
+            
+        }
+        label{
+            text-transform: capitalize;
+            color: red;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        #f_name,#l_name{
+            width: 200px;
+            border: none;
+            height: 20px;
+        }
+        #submit{
+            width: 200px;
+            margin-top: 30px;
+            border: none;
+            height: 30px;
+            text-transform: capitalize;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: transparent;
+            border: 1px solid;
+            transition: background-color 1s;
+            color: red;
+        }
+        #submit:hover{
+            background-color: green ;
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="div">
+        <label for="first name">first name</label><br><br>
+        <input type="text" name="" id="f_name"><br><br>
+        <label for="first name">last name</label><br><br>
+        <input type="text" name="" id="l_name">
+        <input type="button" onclick="submited()" value="submit" id="submit">
+        
+    </div>
+    <p id="para"></p>
+    <script>
+        function submited(){
+            var a =document.getElementById("f_name").value;
+            var b = document.getElementById("l_name").value;
+            var div = document.getElementById("div");
+            div.style.display= "none";
+            var c = document.getElementById("para")
+            c.innerHTML ="full name is :" +a+" "+b;
+
+
+        }
+    </script>
+</body>
+</html>

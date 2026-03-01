@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: lightcoral;
+            box-sizing: border-box;
+            padding: 0%;
+            margin: 0;
+        }
+        #container{
+            border: 1px solid rgb(11, 10, 10);
+            padding: 0;
+            margin: 0;
+            background-color: black;
+            height: 750px;
+        }
+        header{
+            background-color: lightgreen;
+            width: 100%;
+            height: 80px;
+            text-align: center;
+            border: 1px solid green;
+            padding-top: 10px;
+        }
+        header h1{
+            font-size: 40px;
+            padding: 0;
+            margin: 0px;
+            text-transform: capitalize;
+        }
+        header p{
+            font-size:15px;
+            padding: 0;
+            margin: 2px;
+        }
+        #inlineflex{
+            display: flex;
+        }
+        #inputcontain{
+            width: 35%;
+            margin-top: 45px;
+            position:relative;
+            
+            
+        }
+        #inputcontain h1{
+            text-transform: capitalize;
+            font-size: 25px;
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        #inputcontain label{
+            color: white;
+            font-size: 15px;
+            margin-left: 50px;
+            text-decoration: solid;
+            text-transform: capitalize;
+            
+
+        }
+        #inputcontain input{
+            margin-bottom: 15px;
+            width: 80%;
+            margin-left: 50px;
+            height: 25px;
+            margin-top: 1px;
+            border: 1px solid white;
+            background-color: transparent;
+            border-radius: 10px;
+            color: white;
+        
+        }
+        #address{
+            margin-left: 50px;
+            margin-top: 1px;
+            border: 1px solid white;
+            background-color: transparent;
+            border-radius: 10px;
+            color: white;
+            font-size: 13px;
+
+        
+        }
+        #addressview{
+            border: 1px solid rgb(17, 0, 128);
+            width: 65%;
+            display: flex;
+            justify-content: center;
+            
+        }
+        #inputcontain button{
+            float: right;
+            color:white;
+            margin-top: 18px;
+            width: 70px;
+            padding: 6px;
+            margin-right: 29px;
+            border: 1px solid white;
+            background-color: transparent;
+            transition: background-color 1s,color 1s;
+            text-transform: capitalize;
+            border-radius: 5px;
+            cursor: pointer;
+
+        }
+        #inputcontain button:hover{
+            background-color:blue;
+            color: white;
+        
+        }
+        #box{
+            border: 1px solid white;
+            background-image: url("background_image.jfif");
+            width: 350px;
+            height: 250px;
+            margin-top: 50px;
+            position: relative;
+        }
+        #detail{
+            width: 100%;
+            height:190px ;
+            color: white;
+            position: absolute;
+            
+        }
+        #btnfooter{
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position:absolute;;
+            left: 0;
+            bottom: 0;
+            
+        }
+        #p_mobileno,#p_alternateno{
+            position: relative;
+            top: 5px;
+            right: 13px;
+            text-align: end;
+            margin: 0;
+        }
+        #h2_name{
+            color: yellow;
+            margin-left: 60px;
+        }
+        #p_email,#p_fathername,#p_address{
+            position: relative;
+            left: 60px;
+            padding: 0;
+            margin: 0;
+            margin-bottom: 3px;
+        }
+        #print,#bold,#italic,#undo{
+            width: 59px;
+            height: 25px;
+            text-align: center;
+            border:1px solid white;
+            background-color: transparent;
+            color: white;
+            border-radius: 10px;
+            transition: background-color 1s ,border 1s;
+        }
+        #print:hover,#bold:hover,#italic:hover,#undo:hover{
+            background-color: black;
+            border: none;
+        }
+        @media print{
+            body{
+                visibility: hidden;
+            }
+            #box {
+                visibility: visible;
+                border: 1px solid red;
+                position:absolute;
+                left: 0;
+                top: 0;
+            }
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header><h1>Address maker</h1>
+        <p>an online address creator tool</p>
+        </header>
+        
+        <div id="inlineflex">
+        <div id="inputcontain">
+            <h1>type your information here</h1>
+            
+            
+                <label>Name:</label><br>
+                <input type="text" name="" id="name" value="amit kumar"><br>
+                <label>mobile NO:</label><br>
+                <input type="number" name="" id="mobileno" value="9858384855"><br>
+                <label>Alternate Mobile No:</label><br>
+                <input type="number" name="" id="alternateno" value="783683838"><br>
+                <label>father name:</label><br>
+                <input type="text" name="" id="fathername" value="shaik vakeel"><br>
+                <label for="">email</label><br>
+                <input type="email" name="" id="email" value="rsagjju@gmail.com"><br>
+                <label for="">address:</label><br>
+                <textarea name="" id="address" width="100%" cols="47" rows="7">patel nagar,delhi , india</textarea>
+                <button value="preview" onclick="preview()">preview</button>
+ 
+        </div>
+        <div id="addressview">
+            <div id="box">
+                <div id="detail">
+                    <p id="p_mobileno"></p>
+                    <p id="p_alternateno"></p>
+                    <h2 id="h2_name"></h2>
+                    <p id="p_email"></p>
+                    <p id="p_fathername"></p>
+                    <p id="p_address"></p>
+
+
+                </div>
+                <div id="btnfooter">
+          <button id="print" onclick="print1()">print</button>
+          <button id="bold" onclick="bold()">bold</button>
+          <button id="italic" onclick="italic()">italic</button>
+          <button id="undo" onclick="undo()">undo</button>
+                </div>
+
+            </div>
+        </div>
+        </div>
+    </div>
+    <!---------starting java script from here------------------>
+    <script>
+        function preview(){
+              var a = document.getElementById("mobileno").value;
+              var b = document.getElementById("alternateno").value;
+              var c = document.getElementById("name").value;
+              var d = document.getElementById("fathername").value;
+              var e = document.getElementById("email").value;
+              var f = document.getElementById("address").value;
+
+            var mobileno = document.getElementById("p_mobileno").innerHTML=a;
+            var alternate = document.getElementById("p_alternateno").innerHTML=b;
+            var name = document.getElementById("h2_name").innerHTML=c;
+            var email = document.getElementById("p_email").innerHTML=d;
+            var father = document.getElementById("p_fathername").innerHTML=e;
+            var address = document.getElementById("p_address").innerHTML=f;
+            
+        }
+        function print1(){
+            window.print();
+        
+        }
+        function bold(){
+            var detail = document.getElementById("detail");
+            detail.style.fontWeight = "bold";
+        }
+        function italic(){
+            var detail = document.getElementById("detail");
+            detail.style.fontStyle="italic";
+        }
+        function undo(){
+            var detail = document.getElementById("detail");
+            detail.style.fontWeight="normal";
+            detail.style.fontStyle="normal";
+        }
+
+    </script>
+    
+</body>
+</html>
